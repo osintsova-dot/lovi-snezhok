@@ -11,13 +11,13 @@
 <meta name="description" content="Что ждёт тебя в 2027 году? Поймай снежок и загляни на оборот предсказания.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Лови снежок! ❄️ Игра с друзьями">
-<meta property="og:description" content="Дед Мороз кое-что подписал. Поймай снежок и узнай, кому теперь это исполнять.">
+<meta property="og:description" content="Что тебе выпадет на 2027 год? Поймай снежок и сравни с друзьями. Бесплатно, без регистрации.">
 <meta property="og:image" content="https://xn--b1agdgmbqff0a.xn--p1ai/cover.jpg">
 <meta property="og:image:width" content="600"><meta property="og:image:height" content="600">
 <link rel="icon" href="cover.jpg">
 <link rel="preload" href="frost.webp" as="image">
-<link rel="stylesheet" href="snow.css">
-<script defer src="snow.js"></script>
+<link rel="stylesheet" href="snow.css?v=32b">
+<script defer src="snow.js?v=32b"></script>
 </head>
 <body>
 <svg aria-hidden="true" focusable="false" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -41,7 +41,7 @@
     <form id="begin">
       <button class="main" type="submit" id="catch">Поймать снежок</button>
     </form>
-    <p class="note">Игра и открытка бесплатно<br><small>Считаем действия без имён и контактов</small></p>
+    <p class="note">Бесплатно · Без регистрации<br><small>Телефон и почта не нужны</small></p>
   </section>
   <section id="magic" hidden aria-live="polite">
     <canvas id="globe" width="600" height="600" aria-hidden="true"></canvas>
@@ -70,6 +70,10 @@
       
     </form>
     <div class="controls">
+      <div id="spread" hidden>
+        <button id="compare" class="link"><svg viewBox="0 0 24 24"><use href="#send"/></svg>Сравнить в чате</button>
+        <button id="shareStatus" class="link"><svg viewBox="0 0 24 24"><use href="#pic"/></svg>В сторис</button>
+      </div>
       <button type="button" id="trailer">
         <span class="clip"><img alt="" src="cover.jpg" width="70" height="76"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#062035" fill-opacity=".92" stroke="white"/><path d="M12 9 23 16 12 23Z" fill="white"/></svg></span>
         <span class="talk"><strong>Видео от Деда Мороза</strong><span>Смотреть пример</span></span>
@@ -80,8 +84,8 @@
       <button id="reply" class="main">Узнать своё предсказание</button>
       
       <div id="extras">
-        <button id="copy" class="link"><svg viewBox="0 0 24 24"><use href="#link"/></svg>Ссылка на игру</button>
-        <button id="status" class="link"><svg viewBox="0 0 24 24"><use href="#pic"/></svg>В чат без ссылки</button>
+        <button id="copy" class="link"><svg viewBox="0 0 24 24"><use href="#link"/></svg>Скопировать ссылку</button>
+        <button id="status" class="link"><svg viewBox="0 0 24 24"><use href="#pic"/></svg>В сторис</button>
       </div>
       
       <button id="back" class="link" hidden>Вернуться к полученному указу</button>
@@ -116,14 +120,14 @@
     <button type="submit" class="main">Готово</button>
   </form>
   <div id="fallback" hidden>
-    <p id="envelope"></p><p class="notice">Обычная ссылка открывает игру без имён. Если вложишь указ, его и имена увидят все, кому перешлют ссылку.</p>
-    <input id="url" readonly aria-label="Ссылка на игру"><label id="include"><input type="checkbox" id="exact">Вложить именно этот указ</label>
+    <p id="envelope"></p><p class="notice">По общей ссылке каждый гадает сам. Если вложить личный указ, имена увидят все, кому перешлют адрес.</p>
+    <input id="url" readonly aria-label="Ссылка на игру"><label id="include"><input type="checkbox" id="exact">Вложить личный указ с именами</label>
     <button class="main" id="withLink">Поделиться игрой</button><button id="copyAgain" class="link">Скопировать ссылку</button>
     <p id="tip" role="status"></p>
   </div>
   <div id="story" hidden>
     <p>Весь указ уже на картинке. Её можно сохранить долгим нажатием и отправить в чат или выложить в статус.</p>
-    <img id="postcard" alt="Вертикальная открытка с указом для статуса">
+    <button id="sticker" class="link" hidden>Скопировать ссылку для сторис</button><span id="clipTip" role="status"></span><img id="postcard" alt="Вертикальная открытка с указом для статуса">
     <button id="sendStory" class="main">Поделиться картинкой</button><button id="picture" class="link">Сохранить картинку</button>
     
   </div>

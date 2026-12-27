@@ -287,3 +287,27 @@ dialog input{margin:6px 0 12px;text-align:left}
 @media(prefers-reduced-motion:no-preference){#stage.reverse.show #paper{animation:flipPaper .46s cubic-bezier(.16,.76,.26,1) both}}
 @media(max-height:700px){#stage.fortune:not(.choosing) .art{height:21svh}#stage.face #paper{padding:22px 18px}#stage .brand{margin-top:5px}#intro #question{font-size:1.89rem;margin:8px auto}#turnOver{margin-top:12px}#stage.fortune #task{font-size:.99rem}#stage.fortune .foot{margin-top:5px}.face #quip{font-size:1.1rem}}
 @media(max-height:580px){#stage .brand{display:none}#stage:not(.open) .art{height:37svh}.face #wish{margin:8px auto 9px}#intro #lead{font-size:.96rem}}
+
+#spread{display:flex;gap:8px;max-width:380px;margin:9px auto 2px;width:100%;order:-1}
+#spread button{flex:1 1 auto;border:1px solid #6c8c9c;border-radius:17px;background:#133647;color:#fff4db;font-weight:600;min-height:48px}
+#spread button:first-child{flex-grow:1.55}
+#spread svg{color:#ffdc95}
+#stage.fortune #extras{margin:0}
+#stage.fortune #status{display:none}
+#stage.fortune #change{order:0}
+#stage.fortune #private{order:-2;margin-top:3px}
+#stage.fortune #spread{order:-1}
+#stage.fortune #copy{font-size:.87rem}
+#stage.fortune #wish{text-wrap:balance}
+#stage .controls:has(#spread:not([hidden])){padding-bottom:6px}
+#stage.face .art{height:clamp(184px,35svh,335px)!important}
+#stage.face #paper{padding:27px 24px}
+#stage.face #wish{margin:12px auto;font-size:clamp(1.7rem,7.2vw,2.2rem)}
+#stage.face #quip{font-size:clamp(1.04rem,4.7vw,1.22rem)}
+#stage.face #turnOver{margin-top:16px}
+#stage.face #turnOver p{margin-top:9px}
+#sticker{font-weight:bold;color:#ffdf9a}
+#clipTip{display:block;color:#ffdf9a;font-size:.95rem}
+#postcard{max-height:46svh;width:auto;max-width:100%;margin:7px auto;object-fit:contain}
+@media(max-height:705px){#stage.face .art{height:27svh!important}#stage.face #turnOver p{display:none}#stage.face #paper{padding:20px}}
+@media(max-width:355px){#spread button{font-size:.82rem}}
