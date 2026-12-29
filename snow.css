@@ -469,3 +469,8 @@ dialog input{margin:6px 0 12px;text-align:left}
 #personal #recipientQuestion{margin:6px auto 12px}
 #personal .terms{line-height:1.27;margin:12px auto 5px}
 @media(max-height:700px){#salute video{height:42svh}#salute #quoteText{font-size:1.02rem}}
+
+#story #captionLink{margin:0 auto 6px;min-height:44px;width:100%;border:1px solid #ac9259;border-radius:15px;color:#102d40;background:#ffe5af;font-size:clamp(.87rem,4vw,1rem);font-weight:650;line-height:1.2;padding:8px 6px}
+#captionField{display:block;width:100%;resize:none;padding:10px;font:1rem/1.3 -apple-system,Arial,sans-serif;background:#fff5e0;color:#271a11;border-radius:10px}
+#story:has(#captionLink:not([hidden])) #postcard{max-height:min(28svh,260px)}
+#story #clipTip:not(:empty){display:block;color:#a7eed1;line-height:1.3}

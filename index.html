@@ -16,8 +16,8 @@
 <meta property="og:image:width" content="600"><meta property="og:image:height" content="600">
 <link rel="icon" href="cover.jpg">
 <link rel="preload" href="frost.webp" as="image">
-<link rel="stylesheet" href="snow.css?v=44c">
-<script defer src="snow.js?v=44c"></script>
+<link rel="stylesheet" href="snow.css?v=44d">
+<script defer src="snow.js?v=44d"></script>
 </head>
 <body>
 <svg aria-hidden="true" focusable="false" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -67,7 +67,7 @@
     </section>
     <button type="button" id="saveFree" class="link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Сохранить открытку бесплатно</button>
 
-    <div id="turnOver" hidden><button type="button" class="main" id="quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v9a2 2 0 0 0 2 2h1"/></svg>Скопировать статус</button><p>Предсказание и ссылка на игру</p></div>
+    <div id="turnOver" hidden><button type="button" class="main" id="quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v9a2 2 0 0 0 2 2h1"/></svg>Скопировать статус</button><p>Текст предсказания и ссылка на игру</p></div>
     <form id="appoint" hidden>
       <h3>Кому передадим поручение?</h3>
       <div id="pickRow"><button type="button" id="santa" class="main">Деду Морозу</button><button type="button" id="husband" hidden class="main">Мужу</button></div>
@@ -169,8 +169,10 @@
     <img id="postcard" alt="Открытка к Новому году" hidden>
     <p id="steps"></p>
     <button type="button" id="sticker" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#link"/></svg>Скопировать ссылку на снежок</button>
+    <button type="button" class="link" id="captionLink" hidden>Скопировать подпись со ссылкой</button>
+    <textarea id="captionField" rows="5" readonly hidden aria-label="Подпись со ссылкой"></textarea>
     <input id="statusLink" readonly hidden aria-label="Ссылка на этот снежок">
-    <span id="clipTip" role="status"></span>
+    <span aria-live="polite" id="clipTip" role="status"></span>
     <button type="button" id="sendStory" class="main">Поделиться картинкой</button>
     <button type="button" id="picture" class="link">Сохранить картинку</button>
   </div>

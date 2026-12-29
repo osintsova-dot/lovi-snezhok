@@ -183,7 +183,13 @@ function known() {
 // A shared link has a random group key and its founder's zero-based card.
 // Preserve the same chain through forwards. No names or stable user identifiers.
 const groupRe=/^#[gt]([a-f0-9]{12}(?:[0-3][0-9]|4[0-3]))$/;
-function group(){return groupRe.exec(location.hash)?.[1]}
+// The first WhatsApp status has a short public address. A specific invitation always wins.
+function invitation(){
+ if(location.hash)return location.hash;
+ return new URLSearchParams(location.search).get('wa')===''?'#t3157d014a1cb15':'';
+}
+function group(){return groupRe.exec(invitation())?.[1]}
+function fromStatus(){return invitation().startsWith('#t')&&!!group()}
 function nonce(n){return Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('')}
 const local=new Map();
 function readLocal(k){try{return localStorage.getItem(k)||local.get(k)}catch{return local.get(k)}}
@@ -224,7 +230,7 @@ async function take(g,from,source){
 }
 async function mine(){
  const g=group(),from=received?.i;
- const source=location.hash.startsWith('#t')?'story':'chat';
+ const source=fromStatus()?'story':'chat';
  const pick=()=>take(g,from,source);
  const slot=navigator.locks?await navigator.locks.request('snow27:one-draw',pick):await pick();
  return {i:firstStory+slot,a:'',b:'',husband:false};
@@ -246,7 +252,7 @@ function timesRU(n){
 }
 // Read an existing chain on return, but never start one or follow a personal card on a view.
 function counterKey(){
- if(location.hash)return group();
+ if(invitation())return group();
  const id=stories[known()]?.[0];
  const v=id&&readLocal('snow27:g:'+id);
  return v&&groupRe.test('#t'+v)?v:undefined;
@@ -271,23 +277,31 @@ async function peekChain(reset=false){
  }catch{if(generation===version)el.hidden=true}
 }
 function refreshCount(){
- if(!document.hidden&&Date.now()-lastPeek>2500)peekChain();
+ if(!waitingStatus&&!document.hidden&&Date.now()-lastPeek>2500)peekChain();
 }
 document.addEventListener('visibilitychange',refreshCount);
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshCount()});
 const statusAdvice={
- wa:'Скопируй ссылку. В статусе выбери фото, нажми «Текст» и вставь ссылку.',
+ wa:'Сохрани открытку и скопируй ссылку. В WhatsApp открой «Статус», выбери фото и вставь ссылку через «Текст».',
  tg:'В Telegram Premium выбери стикер «Ссылка». Вставь адрес и подпиши «Лови снежок».',
- max:'В редакторе истории нажми на цепочку и вставь ссылку. Если кнопки нет, предложи ответить ❄️.'
+ max:'Сохрани открытку. Если в MAX есть значок цепочки, добавь ссылку через него. В поле подписи можно вставить готовый текст со ссылкой.'
 };
+let copyAttempt=0;
+function resetStatusCopy(){
+ copyAttempt++;
+ $('captionLink').hidden=$('captionField').hidden=$('statusLink').hidden=true;
+ $('captionField').value=$('statusLink').value=$('clipTip').textContent='';
+}
 function guideStatus(mode){
+ resetStatusCopy();
+ $('captionLink').hidden=mode!=='max';
  for(const el of $('paths').querySelectorAll('button'))el.setAttribute('aria-pressed',String(el.dataset.route===mode));
  $('steps').textContent=statusAdvice[mode]||'Сохрани открытку без имён. Добавь к ней ссылку, чтобы друзья поймали тот же снежок.';
 }
 for(const btn of $('paths').querySelectorAll('button'))btn.onclick=()=>guideStatus(btn.dataset.route);
 $('statusLink').onclick=()=>$('statusLink').select();
 
-function init(){
+function init(direct=false){
   session++;catching=false;card=null;received=decode(location.hash);
   $('sheet').close();$('stage').className='';
   $('result').hidden=$('magic').hidden=true;$('intro').hidden=false;
@@ -297,7 +311,8 @@ function init(){
   $('lead').textContent=received?'Дед Мороз оставил тебе личное поручение.':saved?'Свиток уже выбран. Можно снова открыть его и отправить открытку.':'Дед Мороз спрятал в снежке одно предсказание. Только для тебя.';
   $('catch').textContent=received?'Открыть снежок':saved?'Открыть свой свиток':'Поймать снежок';
   $('orb').setAttribute('aria-label',$('catch').textContent);
-  peekChain(true);
+  if(!direct)peekChain(true);
+  else {generation++;$('caught').hidden=true}
   if(group()&&!saved){
     $('question').textContent='А тебе что выпадет?';
     $('lead').textContent='Дед Мороз перемешал 44 свитка. Лови свой и расскажи, что тебе досталось.';
@@ -401,7 +416,7 @@ function start(own=false) {
   if(!mineNow){init();$('lead').textContent='Связь прервалась. Нажми ещё раз, чтобы забрать свой свиток.';$('catch').textContent='Забрать снежок';return}
   if(sentCard)render(sentCard);else{
     render(mineNow,true,true);
-    if(!saved&&group())count(location.hash.startsWith('#t')?'fromstory':'fromchat');
+    if(!saved&&group())count(fromStatus()?'fromstory':'fromchat');
   }
  };
  if(saved||sentCard||smallMotion.matches)return finish();
@@ -574,11 +589,27 @@ $('compare').onclick=async()=>{
  catch(e){if(e.name!=='AbortError')$('copy').click()}
 };
 $('shareStatus').onclick=()=>preview('status');
-$('sticker').onclick=async()=>{
- const url=inviteURL('story'),v=session;
- try{await navigator.clipboard.writeText(url);if(session!==v)return;$('clipTip').textContent='Готово! Вставь ссылку в историю или статус.';chainAction('sticker')}
- catch{if(session!==v)return;const field=$('statusLink');field.value=url;field.hidden=false;field.focus();field.select();$('clipTip').textContent='Скопируй выделенный адрес.'}
-};
+async function copyForStory(caption){
+ const value=caption?statusMessage():inviteURL('story');
+ if(!value)return;
+ const version=session,ticket=++copyAttempt;
+ const current=()=>version===session&&ticket===copyAttempt&&$('sheet').open&&!$('story').hidden;
+ $('captionField').hidden=$('statusLink').hidden=true;
+ try{
+  await navigator.clipboard.writeText(value);
+  if(!current())return;
+  $('clipTip').textContent=caption?'Подпись и ссылка скопированы. В MAX нажми «Вставить».':'Ссылка скопирована. Вставь её в историю или статус.';
+  chainAction(caption?'copied':'sticker');
+ }catch{
+  if(!current())return;
+  const field=$(caption?'captionField':'statusLink');
+  field.value=value;field.hidden=false;field.focus();field.select();field.setSelectionRange(0,value.length);
+  $('clipTip').textContent=caption?'Скопируй выделенный текст вместе со ссылкой.':'Скопируй выделенный адрес.';
+ }
+}
+$('sticker').onclick=()=>copyForStory(false);
+$('captionLink').onclick=()=>copyForStory(true);
+$('captionField').onclick=()=>$('captionField').select();
 function paintPublic(cn,g,line){
  const s=storyOf(card),text=publicLines[card.i-firstStory];
  // This layout is built exclusively from the public catalog, never from form input.
@@ -753,7 +784,7 @@ function preview(mode) {
   const story=mode==='status',keep=mode==='keep';
   $('story').classList.toggle('keep',keep);
   $('picture').textContent=keep?'Скачать открытку':'Сохранить картинку';
-  $('statusLink').hidden=true;$('statusLink').value='';$('clipTip').textContent='';
+  resetStatusCopy();
   $('paths').hidden=$('sticker').hidden=!story;
   $('postcard').alt=keep?'Предсказание на 2027 год. '+storyOf(card)[1]+'. '+storyOf(card)[2]:story?'Предсказание для статуса без имён':'Личная открытка с поручением';
   $('personalHint').hidden=true;
@@ -794,10 +825,27 @@ $('picture').onclick=()=>{
   document.body.append(a);a.click();a.remove();
   $('steps').textContent='Если картинка попала в «Файлы», открой её и выбери «Поделиться» → «Сохранить изображение». Или зажми картинку здесь.';
 };
-if(group()&&known()===undefined)count('joined');
-count('visits');
-window.addEventListener('hashchange',init);
-init();
+// Only valid, visible status invitations draw automatically. No re-entry on retry or resume.
+let waitingStatus=false;
+function onArrival(){
+ const direct=fromStatus();
+ init(direct);
+ waitingStatus=direct;
+ if(!direct){if(group()&&known()===undefined)count('joined');count('visits')}
+ else openStatus();
+}
+function openStatus(){
+ if(!waitingStatus||document.visibilityState!=='visible'||document.prerendering)return;
+ waitingStatus=false;
+ if(!fromStatus()||catching||!$('result').hidden)return;
+ if(known()===undefined)count('joined');
+ count('visits');
+ start();
+}
+window.addEventListener('hashchange',onArrival);
+document.addEventListener('visibilitychange',openStatus);
+document.addEventListener('prerenderingchange',openStatus);
+window.addEventListener('pageshow',openStatus);
 
 // Снежок, тихий снег и разлетающиеся кристаллы.
 function snowball(){
@@ -889,3 +937,5 @@ animate();
  window.addEventListener('pagehide',stop);
  window.addEventListener('pageshow',changed);
 })();
+
+onArrival();
