@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061f30">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' https://lovi-snezhok-27.o-sintsova.workers.dev; base-uri 'none'; form-action 'none'; connect-src 'self' https://lovi-snezhok-27.o-sintsova.workers.dev; object-src 'none'">
+<title>Лови снежок! ❄️ Новогодняя игра</title>
+<meta name="description" content="Что ждёт тебя в 2027 году? Поймай снежок и узнай своё предсказание.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xn--b1agdgmbqff0a.xn--p1ai/38/">
+<meta property="og:title" content="🎬 Послушай своё предсказание">
+<meta property="og:description" content="Мне выпало «Тихий вечер». А что ждёт тебя в 2027-м? Бесплатная игра «Лови снежок!»">
+<meta property="og:image" content="https://xn--b1agdgmbqff0a.xn--p1ai/cards/38.jpg">
+<meta property="og:image:secure_url" content="https://xn--b1agdgmbqff0a.xn--p1ai/cards/38.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Предсказание на 2027 год — Тихий вечер">
+<link rel="icon" href="/cover.jpg">
+<link rel="preload" href="/frost.webp" as="image">
+<link rel="stylesheet" href="/snow.css?v=44e">
+<script defer src="/snow.js?v=44e"></script>
+</head>
+<body>
+<svg aria-hidden="true" focusable="false" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<path id="ray" d="M0 0V-22M-6-16l6 5 6-5M-4-7l4 4 4-4"/>
+<g id="ice" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"><use href="#ray"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(240)"/><use href="#ray" transform="rotate(300)"/></g>
+<g id="send"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-3"/></g>
+<g id="link"><path d="M9 15l6-6m-4.5-2.5 2-2a5 5 0 0 1 7 7l-2 2m-4 4-2 2a5 5 0 0 1-7-7l2-2"/></g>
+<g id="pic"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M4 18l5-5 4 4 4-6 4 4"/></g>
+<g id="edit"><path d="m4 15 11-11q2-2 4 0t0 4L8 19l-5 1zM14 6l4 4"/></g>
+<g id="new"><path d="M20 5v6h-6M4 19v-6h6M20 10a8 8 0 0 0-14-3M4 14a8 8 0 0 0 14 3"/></g>
+</defs></svg>
+<main id="stage">
+  <div class="art"><img id="moroz" src="/frost.webp" width="1000" height="1000" alt="Дед Мороз лукаво смотрит поверх очков. В руке у него свиток с печатью." fetchpriority="high"><video id="alive" muted playsinline aria-hidden="true" poster="/frost.webp" preload="none"></video></div>
+  <canvas id="flakes" aria-hidden="true"></canvas>
+  <section id="intro">
+    <button id="orb" aria-label="Поймать снежок"><canvas id="ball" width="360" height="360" aria-hidden="true"></canvas><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ice"/></svg></button>
+
+    <p id="caught" role="status" hidden></p>
+    <p class="eyebrow brand">Лови снежок!</p>
+    <h1 id="question">Что ждёт меня<br>в 2027 году?</h1>
+    <p id="lead">Дед Мороз спрятал в снежке одно предсказание. Только для тебя.</p>
+    <form id="begin">
+      <button class="main" type="submit" id="catch">Поймать снежок</button>
+    </form>
+    <p class="note">Бесплатно · Без регистрации<br><small>Телефон и почта не нужны</small></p>
+  </section>
+  <section id="magic" hidden aria-live="polite">
+    <canvas id="globe" width="600" height="600" aria-hidden="true"></canvas>
+    <p id="incantation">Дед Мороз выбирает свиток…</p>
+  </section>
+  <section id="result" hidden>
+    <article id="paper" tabindex="-1">
+      <div class="eyebrow"><span id="number"></span></div>
+      <p class="to" id="lucky"></p>
+      <h2 id="wish"></h2>
+      <p id="quip"></p><strong id="keepLine">Сохрани. В декабре 2027-го<br>проверим, сбылось ли!</strong>
+      <div class="rule">✦</div><p id="task" hidden></p>
+      <p class="small">За исполнение отвечает</p>
+      <strong id="who"></strong>
+      <div class="foot"><i>Дед Мороз</i><div class="seal"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ice"/></svg></div></div>
+      <p id="hand" hidden></p>
+    </article>
+    <p id="place" hidden></p><p id="accepted" hidden>За исполнение отвечает Дед Мороз</p>
+    <section id="chooseVideo" aria-labelledby="videoTitle" hidden>
+      <h3 id="videoTitle">Послушай Деда Мороза</h3>
+      <div class="two"><button id="forMe" type="button">Моё видео</button><button id="forOther" type="button"></button></div>
+    </section>
+    <button type="button" id="saveFree" class="link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Сохранить открытку бесплатно</button>
+
+    <div id="turnOver" hidden><button type="button" class="main" id="quick" aria-describedby="quickHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.6A10 10 0 1 1 8 21l-5.8 1.1Z"/><path fill="currentColor" stroke="none" d="M8.2 6.7c.5 0 .7.1.9.6l1 2.2c.2.4-.2.9-.9 1.6.7 1.6 2 2.8 3.8 3.5.6-.6 1-1.6 1.6-1.3l2.4 1.1c.7.4.3 1.9-.2 2.4-1.1 1.2-2.8.9-4.9-.1-2.6-1.2-5.6-4.5-5.7-7.1-.1-1.6.9-3 2-2.9Z"/></svg>Поделиться в WhatsApp</button><p id="quickHint">Скопировать текст и ссылку для статуса</p></div>
+    <form id="appoint" hidden>
+      <h3>Кому передадим поручение?</h3>
+      <div id="pickRow"><button type="button" id="santa" class="main">Деду Морозу</button><button type="button" id="husband" hidden class="main">Мужу</button></div>
+      <div class="appoint-line"><input id="nominee" maxlength="24" autocomplete="off" placeholder="Впиши имя" spellcheck="false" autocapitalize="words" aria-label="Имя исполнителя" required><button class="main" type="submit">Назначить</button></div>
+      <div class="eyebrow"><span>или</span></div>
+      <button id="anyone" class="option" type="button"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ice"/></svg>Тому, кто поймает снежок</button>
+      
+    </form>
+    <div class="controls">
+      <div id="spread" hidden>
+        
+        <button type="button" class="link" id="compare"><svg viewBox="0 0 24 24"><use href="#send"/></svg>В чат</button>
+        <button type="button" class="link" id="shareStatus"><svg viewBox="0 0 24 24"><use href="#pic"/></svg>В сторис</button>
+      </div>
+      <button type="button" id="trailer">
+        <span class="clip"><img alt="" src="/cover.jpg" width="70" height="76"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#062035" fill-opacity=".92" stroke="white"/><path d="M12 9 23 16 12 23Z" fill="white"/></svg></span>
+        <span class="talk"><strong>Видео от Деда Мороза</strong><span>Смотреть пример</span></span>
+      </button>
+      <div id="change"><button id="modify" class="link"><svg viewBox="0 0 24 24"><use href="#edit"/></svg>Указать имена</button></div>
+      <button id="throw" class="main"><svg viewBox="0 0 24 24"><use href="#send"/></svg><span>Для статуса · бесплатно</span></button>
+      <p class="note" id="private">Бесплатно · только картинка, без ссылки</p>
+      <button id="reply" class="main">Узнать своё предсказание</button>
+      
+      <div id="extras">
+        <button id="copy" class="link"><svg viewBox="0 0 24 24"><use href="#link"/></svg>Скопировать ссылку</button>
+        <button id="status" class="link"><svg viewBox="0 0 24 24"><use href="#pic"/></svg>В сторис</button>
+      </div>
+      
+      <button id="back" class="link" hidden>Вернуться к полученному указу</button>
+    </div>
+  </section>
+  <noscript>Чтобы поймать снежок, включи JavaScript в браузере.</noscript>
+</main>
+<dialog id="sheet" aria-labelledby="modalName">
+  <button class="close" aria-label="Закрыть" id="close">×</button>
+  <h3 id="modalName"></h3>
+<div hidden id="sample"><button type="button" id="return">К открытке</button></div>
+  <form id="editform" hidden>
+    <label>Чьё предсказание<input id="owner" maxlength="24" placeholder="Твоё имя" autocomplete="off"></label>
+    <label>Кому поручить<input id="helper" maxlength="24" placeholder="Тот, кто поймает снежок" autocomplete="off"></label>
+    <p>Можно оставить пустыми. Имена увидят все, кому перешлют ссылку.</p>
+    <button type="submit" class="main">Готово</button>
+  </form>
+  <div id="fallback" hidden>
+    <p id="envelope"></p><p class="notice">По общей ссылке каждый гадает сам. Если вложить личный указ, имена увидят все, кому перешлют адрес.</p>
+    <input id="url" readonly aria-label="Ссылка на игру"><label id="include"><input type="checkbox" id="exact">Вложить личный указ с именами</label>
+    <button class="main" id="withLink">Поделиться игрой</button><button id="copyAgain" class="link">Скопировать ссылку</button>
+    <p id="tip" role="status"></p>
+  </div>
+<form id="personal" hidden>
+  <div class="two" role="group" aria-label="Для кого видео">
+    <button id="modeSelf" type="button">Для себя</button>
+    <button id="modeOther" type="button"></button>
+  </div>
+  <p id="recipientQuestion"></p>
+  <label for="person" id="nameLabel">Твоё имя</label>
+  <input id="person" maxlength="24" autocomplete="off" placeholder="Например, Оксана" autocapitalize="words" spellcheck="false">
+  <button class="main" type="submit">Смотреть видео</button>
+  <p class="terms">Имя можно пропустить. Оно появится над роликом, в примере Дед Мороз его не произносит.</p>
+</form>
+<div id="salute" hidden>
+  <p id="quoteText"></p>
+  <div id="screen"><video id="film" controls playsinline preload="none" poster="/cover.jpg" aria-label="Обращение Деда Мороза"></video></div>
+  <p hidden id="failedFilm">Видео не загрузилось. Ниже можно прочитать обращение.</p>
+  <p class="sampleLabel">Пример без озвучки имени · голос создан ИИ</p>
+  <details id="hear"><summary>Текст обращения</summary><p id="scriptText"></p></details>
+  <div class="editLine"><button type="button" class="link" id="againName">Изменить имя</button><button type="button" class="link" id="swapMode"></button></div>
+  <div id="poll">
+    <p id="offerLine" class="terms">Хочешь видео, где Дед Мороз произносит имя?</p><p class="sampleLabel">Пока только опрос, без оплаты.</p>
+    <div id="votes">
+      <button data-answer="yes" id="agree"><span id="yesText"></span> · <span id="amount"></span></button>
+      <button data-answer="expensive">Дороговато</button>
+      <button data-answer="free">Только открытка</button>
+    </div>
+  </div>
+  <p id="thanks" role="status" hidden></p>
+  <button type="button" id="statusFromFilm" class="link">Поделиться в WhatsApp</button>
+  <p class="sampleLabel" id="filmShareHint">Картинка со ссылкой и видео по желанию. Без имён.</p>
+  <button type="button" id="saveFromText" class="link">Сохранить открытку бесплатно</button>
+</div>
+
+  <div id="ready" hidden>
+    <div id="checkCopy" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Текст и ссылка вместе</div>
+    <section id="copyPreview">
+      <img id="copyImage" alt="" width="900" height="900" decoding="async">
+      <div id="copyWords"></div>
+      <span id="copyAddress"></span>
+    </section>
+    <textarea id="manualText" readonly hidden aria-label="Текст и ссылка для копирования" rows="8"></textarea>
+    <ol id="helpSteps" hidden><li><span id="firstHelp"></span></li><li><span>Нажми на <b>карандаш</b> ✎, удерживай поле для текста и выбери <b>«Вставить»</b>.</span></li><li><span>Дождись картинки и нажми <b>стрелку отправки</b>.</span></li></ol>
+    <p id="copyNote" aria-live="polite"></p>
+    <details id="showMovie">
+      <summary>Хочу показать и само видео</summary>
+      <p>Выложи пример без имени первым статусом. Во второй вставь скопированный текст со ссылкой, чтобы друзья получили своё видео.</p>
+      <button id="sendMovie" type="button" class="link" hidden>Поделиться видео</button>
+      <a id="getMovie" download="snezhok-2027.mp4">Скачать видео без имени</a>
+      <p id="fileNote" role="status"></p>
+    </details>
+    <button class="link" id="againCopy" type="button">Скопировать ещё раз</button>
+    <button class="link" id="quickArt" type="button"><svg viewBox="0 0 24 24"><use href="#pic"/></svg>Открытка для сторис</button>
+  </div>
+  <div id="story" hidden>
+    <p id="personalHint" hidden></p>
+    <div id="paths" role="group" aria-label="Где показать открытку" hidden>
+      <button type="button" data-route="wa">WhatsApp</button>
+      <button type="button" data-route="tg">Telegram</button>
+      <button type="button" data-route="max">MAX</button>
+    </div>
+    <img id="postcard" alt="Открытка к Новому году" hidden>
+    <p id="steps"></p>
+    <button type="button" id="sticker" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#link"/></svg>Скопировать ссылку на снежок</button>
+    <button type="button" class="link" id="captionLink" hidden>Скопировать подпись со ссылкой</button>
+    <textarea id="captionField" rows="5" readonly hidden aria-label="Подпись со ссылкой"></textarea>
+    <input id="statusLink" readonly hidden aria-label="Ссылка на этот снежок">
+    <span aria-live="polite" id="clipTip" role="status"></span>
+    <button type="button" id="sendStory" class="main">Поделиться картинкой</button>
+    <button type="button" id="picture" class="link">Сохранить картинку</button>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>

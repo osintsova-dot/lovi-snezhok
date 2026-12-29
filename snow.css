@@ -474,3 +474,30 @@ dialog input{margin:6px 0 12px;text-align:left}
 #captionField{display:block;width:100%;resize:none;padding:10px;font:1rem/1.3 -apple-system,Arial,sans-serif;background:#fff5e0;color:#271a11;border-radius:10px}
 #story:has(#captionLink:not([hidden])) #postcard{max-height:min(28svh,260px)}
 #story #clipTip:not(:empty){display:block;color:#a7eed1;line-height:1.3}
+
+/* The text status is prepared in one tap, including the illustrated link. */
+#stage.face #quick{color:white;background:linear-gradient(180deg,#08765d,#076049);border:1px solid #65c6a9;font-size:clamp(.94rem,4.35vw,1.08rem);padding:10px 6px}
+#stage.face #quick:active{background:#074f40}
+#copyImage{display:block;width:clamp(98px,20svh,180px);height:auto;aspect-ratio:1;border-radius:12px;margin:0 auto 10px}
+#copyImage[hidden]{display:none}
+#ready #copyPreview{padding:10px 12px 12px;margin:10px auto 13px}
+#ready #copyAddress{overflow-wrap:anywhere;line-height:1.2}
+@media(max-height:700px){#ready #copyPreview{font-size:.92rem}#ready ol{gap:8px;font-size:.94rem;margin:10px auto}#copyImage{width:93px}}
+@media(max-width:342px){#stage.face #quick{gap:5px;font-size:.9rem}}
+
+#chooseVideo .two button:before{content:'';flex:none;width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin:0 6px 0 2px}
+#chooseVideo .two button{font-size:clamp(.89rem,4vw,1.03rem);text-wrap:balance}
+#salute #statusFromFilm{padding:10px 6px;width:100%;margin-top:12px;border:1px solid #65c6a9;border-radius:14px;color:#fff;background:#076049;font-weight:650;min-height:44px}
+#salute #filmShareHint{font-size:.84rem;margin:5px auto;max-width:29ch}
+#salute #poll .sampleLabel{margin:0 auto 7px}
+#salute #offerLine{margin-bottom:4px}
+#salute video{height:clamp(224px,41svh,478px)}
+@media(max-height:700px){#salute video{height:36svh;min-height:188px}}
+@media(max-width:350px){#ready #copyAddress{font-size:.73rem}}
+
+#showMovie{border-block:1px solid #ffffff30;color:#fff4d8}
+#showMovie summary{padding:12px 0;cursor:pointer;font-size:1rem}
+#showMovie p{font-size:.95rem;line-height:1.32;margin:0 auto 9px;color:#dcedf2}
+#showMovie #fileNote:empty{display:none}
+#showMovie button,#showMovie a{display:block;color:white;text-decoration:none;padding:12px 4px;margin:6px auto 12px;background:#076049;border:1px solid #65c6a9;border-radius:14px;width:100%;font-size:1.04rem;font-weight:bold}
+#showMovie [hidden]{display:none!important}

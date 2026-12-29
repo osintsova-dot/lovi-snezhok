@@ -134,7 +134,9 @@ for(const [,title,line] of stories)wishes.push([title,line]);
 const storyOf=c=>c&&stories[c.i-firstStory];
 const isSpecial=c=>c.i>=firstSpecial;
 let card, received, catching=false, noticeTimer, session=0, picFile;
-const base = location.origin + location.pathname;
+const base = location.origin + '/';
+const pictureNo=slot=>String(slot+1).padStart(2,'0');
+const sharedSlot=/^\/(0[1-9]|[1-3][0-9]|4[0-4])\/$/.test(location.pathname)?Number(location.pathname.slice(1,3))-1:-1;
 const valid = name => Array.from(name).length<=24 &&
   (name==='' || /^\p{L}+(?:[ '\u2019-]\p{L}+)*$/u.test(name));
 function nameFrom(el) {
@@ -186,10 +188,10 @@ const groupRe=/^#[gt]([a-f0-9]{12}(?:[0-3][0-9]|4[0-3]))$/;
 // The first WhatsApp status has a short public address. A specific invitation always wins.
 function invitation(){
  if(location.hash)return location.hash;
- return new URLSearchParams(location.search).get('wa')===''?'#t3157d014a1cb15':'';
+ return (sharedSlot<0||sharedSlot===15)&&new URLSearchParams(location.search).get('wa')===''?'#t3157d014a1cb15':'';
 }
 function group(){return groupRe.exec(invitation())?.[1]}
-function fromStatus(){return invitation().startsWith('#t')&&!!group()}
+function fromStatus(){return (invitation().startsWith('#t')&&!!group())||(!invitation()&&sharedSlot>=0)}
 function nonce(n){return Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('')}
 const local=new Map();
 function readLocal(k){try{return localStorage.getItem(k)||local.get(k)}catch{return local.get(k)}}
@@ -229,7 +231,7 @@ async function take(g,from,source){
  return slot;
 }
 async function mine(){
- const g=group(),from=received?.i;
+ const g=group(),from=received?.i??(sharedSlot>=0?firstStory+sharedSlot:undefined);
  const source=fromStatus()?'story':'chat';
  const pick=()=>take(g,from,source);
  const slot=navigator.locks?await navigator.locks.request('snow27:one-draw',pick):await pick();
@@ -282,7 +284,6 @@ function refreshCount(){
 document.addEventListener('visibilitychange',refreshCount);
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshCount()});
 const statusAdvice={
- wa:'Сохрани открытку и скопируй ссылку. В WhatsApp открой «Статус», выбери фото и вставь ссылку через «Текст».',
  tg:'В Telegram Premium выбери стикер «Ссылка». Вставь адрес и подпиши «Лови снежок».',
  max:'Сохрани открытку. Если в MAX есть значок цепочки, добавь ссылку через него. В поле подписи можно вставить готовый текст со ссылкой.'
 };
@@ -294,6 +295,7 @@ function resetStatusCopy(){
 }
 function guideStatus(mode){
  resetStatusCopy();
+ if(mode==='wa'){copyQuick();return}
  $('captionLink').hidden=mode!=='max';
  for(const el of $('paths').querySelectorAll('button'))el.setAttribute('aria-pressed',String(el.dataset.route===mode));
  $('steps').textContent=statusAdvice[mode]||'Сохрани открытку без имён. Добавь к ней ссылку, чтобы друзья поймали тот же снежок.';
@@ -467,14 +469,15 @@ function personalText(){
  const own=audience==='self',s=storyOf(card);
  $('quoteText').textContent=own?(who?who+', это для тебя!':'Твоё предсказание'):(who?who+', '+greeting(s[0],tpl()[4]):'Послание для близкого человека');
  $('scriptText').textContent=tpl()[own?3:2];
- $('yesText').textContent=own?'Хочу видео с моим именем':'Хочу видео с именем';
+ $('offerLine').textContent=own?'Хочешь сохранить видео, где Дед Мороз называет тебя по имени, и через год проверить, сбылось ли?':'Отправить близкому человеку видео, где Дед Мороз обращается к нему по имени?';
+ $('yesText').textContent=own?'Хочу видео с моим именем':'Хочу именное видео';
  $('swapMode').textContent=own?tpl()[4]:'Для себя';
  $('againName').textContent=who?'Изменить имя':'Добавить имя';
  $('hear').open=false;
  if(recorded('answer'))thanks();
  const v=$('film'),id=++playRun,file='story-'+(own?'own-':'')+s[0]+'.mp4';
  $('failedFilm').hidden=true;
- const url=new URL(file,location.href);if(location.origin!==backend)url.search='?v=44c';
+ const url=new URL(file,base);if(location.origin!==backend)url.search='?v=44c';
  const reserve=backend+'/'+file;
  v.onerror=()=>{
    if(id!==playRun)return;
@@ -489,8 +492,14 @@ $('againName').onclick=()=>selectPerson(audience,true);
 $('swapMode').onclick=()=>selectPerson(audience==='self'?'other':'self');
 $('person').oninput=()=>$('person').setCustomValidity('');
 $('personal').onsubmit=e=>{e.preventDefault();personalText()};
-$('forMe').onclick=$('modeSelf').onclick=()=>selectPerson('self',audience==='self'&&$('sheet').open);
-$('forOther').onclick=$('modeOther').onclick=()=>selectPerson('other',audience==='other'&&$('sheet').open);
+function hearNow(mode){
+ if(!storyOf(card))return;
+ clearIdentity();audience=mode;personalText();
+}
+$('forMe').onclick=()=>hearNow('self');
+$('forOther').onclick=()=>hearNow('other');
+$('modeSelf').onclick=()=>selectPerson('self',audience==='self'&&$('sheet').open);
+$('modeOther').onclick=()=>selectPerson('other',audience==='other'&&$('sheet').open);
 $('sheet').addEventListener('close',()=>{if(!$('sheet').open)clearIdentity()});
 $('saveFromText').onclick=$('saveFree').onclick=()=>{clearIdentity();preview('keep')};
 $('santa').onclick=()=>render({...card,b:'',husband:false,santa:true},true,true);
@@ -526,14 +535,19 @@ $('editform').onsubmit=e=>{
   $('sheet').close();
   render({...card,a,b,...(isSpecial(card)?{husband:!b&&card.husband}:{})});
 };
-function inviteURL(mode='chat'){return storyOf(card)?base+(mode==='story'?'#t':'#g')+chain(card.i-firstStory):base}
+function inviteURL(mode='chat'){
+ if(!storyOf(card))return base;
+ const slot=card.i-firstStory;
+ // The path describes this card. The anonymous chain in the fragment stays the same on each throw.
+ return base+(mode==='story'?pictureNo(slot)+'/#t':'#g')+chain(slot);
+}
 function chainAction(event){
  count(event);
  const source=readLocal('snow27:source');
  if(source==='chat'||source==='story')count('next'+source);
 }
 // Public status: one deliberate clipboard write inside a tap, no system share or personal fields.
-const callToPlay='Лови снежок! ❄️\nПолучи персональное предсказание и покажи его в своём статусе.';
+const callToPlay='А тебе что скажет Дед Мороз? 🎬';
 function statusMessage(){
  if(!storyOf(card))return '';
  const n=ordinal(card.i-firstStory);
@@ -542,19 +556,51 @@ function statusMessage(){
  return (n?'Снежок № '+n.toLocaleString('ru-RU')+' · 2027\n':'')+tpl()[0]+'\n\n'+callToPlay+'\n'+(new URL(readable).href===link?readable:link);
 }
 
-let copyVersion=0;
-async function copyQuick(){
+let copyVersion=0, statusMode='self', publicMovie, fileTry=0;
+function resetMovie(){
+ ++fileTry;publicMovie=null;
+ $('sendMovie').hidden=true;$('getMovie').hidden=false;
+ $('fileNote').textContent='';
+}
+$('showMovie').ontoggle=async()=>{
+ resetMovie();
+ if(!$('showMovie').open||$('ready').hidden||!navigator.canShare||!navigator.share||typeof File!=='function')return;
+ const mark=fileTry, url=$('getMovie').href;
+ if(new URL(url).origin!==location.origin)return;
+ try{
+  const res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(7000)});
+  if(res.status!==200||!/^video\/mp4\b/.test(res.headers.get('Content-Type')||''))return;
+  const blob=await res.blob();
+  if(blob.size>2000000||!blob.size||mark!==fileTry||!$('showMovie').open)return;
+  const file=new File([blob],'snezhok-2027.mp4',{type:'video/mp4'});
+  if(!navigator.canShare({files:[file]}))return;
+  publicMovie=file;$('sendMovie').hidden=false;$('getMovie').hidden=true;
+ }catch{} // The same reviewed, nameless MP4 is always available to download.
+};
+$('sendMovie').onclick=async()=>{
+ if(!publicMovie||!$('showMovie').open||$('ready').hidden)return;
+ try{await navigator.share({files:[publicMovie]})}
+ catch(e){if(e.name!=='AbortError'){$('getMovie').hidden=false;$('fileNote').textContent='Если меню не открылось, скачай ролик и выбери его в WhatsApp.'}}
+};
+$('sheet').addEventListener('close',()=>{$('showMovie').open=false;resetMovie()});
+async function copyQuick(mode='self'){
  $('helpSteps').hidden=true;const val=statusMessage();
  if(!val)return;
  const v=++copyVersion, snapshot=session;
+ statusMode=mode==='other'?'other':'self';
+ $('showMovie').open=false;resetMovie();
+ $('getMovie').href='/story-'+(statusMode==='self'?'own-':'')+storyOf(card)[0]+'.mp4';
  const failed=$('manualText'),body=$('copyPreview'),hint=$('copyNote'),head=$('modalName');
+ const img=$('copyImage');
+ img.hidden=false;img.onerror=()=>{img.hidden=true};
+ img.alt='На картинке — '+storyOf(card)[1];img.src='/cards/'+pictureNo(card.i-firstStory)+'.jpg';
+ $('firstHelp').textContent=/iPhone|iPod/.test(navigator.userAgent)?'Открой WhatsApp. Нажми «Статус» внизу слева.':'Открой раздел статусов в WhatsApp.';
  $('copyWords').textContent=val.slice(0,val.lastIndexOf('\n'));
  $('copyAddress').textContent=val.split('\n').pop();
  body.hidden=false;failed.hidden=true;failed.value='';
  $('checkCopy').hidden=true;$('againCopy').disabled=true;
  hint.textContent='Готовлю текст и ссылку…';
- if(!$('sheet').open)show('ready','Твой статус');
- else head.textContent='Твой статус';
+ show('ready','Твой статус');
  function active(){return v===copyVersion&&session===snapshot&&$('sheet').open&&!$('ready').hidden}
  try{
    await navigator.clipboard.writeText(val);
@@ -562,7 +608,7 @@ async function copyQuick(){
    if(!active())return;
    body.hidden=true;failed.value=val;failed.hidden=false;
    head.textContent='Скопируй статус';
-   hint.textContent='Удерживай текст. Нажми «Скопировать». Вставь в статус WhatsApp.';
+   hint.textContent='Удерживай выделенный текст и нажми «Скопировать». Затем открой WhatsApp → Статус → ✎ и вставь текст.';
    failed.focus();failed.select();failed.setSelectionRange(0,val.length);
    $('againCopy').disabled=false;
    return;
@@ -573,11 +619,11 @@ async function copyQuick(){
  $('checkCopy').hidden=false;
  hint.textContent='';
  $('helpSteps').hidden=false;
- $('firstHelp').textContent=/iPhone|iPod/.test(navigator.userAgent)?'Открой WhatsApp. Нажми «Статус» внизу слева.':'Открой раздел статусов в WhatsApp.';
  chainAction('copied');
 }
 $('quick').onclick=copyQuick;
-$('againCopy').onclick=copyQuick;
+$('statusFromFilm').onclick=()=>{const mode=audience;clearIdentity();copyQuick(mode)};
+$('againCopy').onclick=()=>copyQuick(statusMode);
 $('manualText').onclick=()=>{$('manualText').select()};
 $('quickArt').onclick=()=>preview('status');
 
@@ -924,7 +970,7 @@ animate();
  function play(){
    clearTimeout(timer);
    if(!allowed())return stop();
-   if(!film.hasAttribute('src'))film.src='wink.mp4';
+   if(!film.hasAttribute('src'))film.src='/wink.mp4';
    film.play().catch(stop);
  }
  film.addEventListener('playing',()=>film.classList.add('ready'));

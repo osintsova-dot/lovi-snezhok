@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#061f30">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' https://lovi-snezhok-27.o-sintsova.workers.dev; base-uri 'none'; form-action 'none'; connect-src https://lovi-snezhok-27.o-sintsova.workers.dev; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' https://lovi-snezhok-27.o-sintsova.workers.dev; base-uri 'none'; form-action 'none'; connect-src 'self' https://lovi-snezhok-27.o-sintsova.workers.dev; object-src 'none'">
 <title>Лови снежок! ❄️ Новогодняя игра</title>
 <meta name="description" content="Что ждёт тебя в 2027 году? Поймай снежок и узнай своё предсказание.">
 <meta property="og:type" content="website">
@@ -14,10 +14,10 @@
 <meta property="og:description" content="Что тебе выпадет на 2027 год? Поймай снежок и сравни с друзьями. Бесплатно, без регистрации.">
 <meta property="og:image" content="https://xn--b1agdgmbqff0a.xn--p1ai/cover.jpg">
 <meta property="og:image:width" content="600"><meta property="og:image:height" content="600">
-<link rel="icon" href="cover.jpg">
-<link rel="preload" href="frost.webp" as="image">
-<link rel="stylesheet" href="snow.css?v=44d">
-<script defer src="snow.js?v=44d"></script>
+<link rel="icon" href="/cover.jpg">
+<link rel="preload" href="/frost.webp" as="image">
+<link rel="stylesheet" href="/snow.css?v=44e">
+<script defer src="/snow.js?v=44e"></script>
 </head>
 <body>
 <svg aria-hidden="true" focusable="false" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -30,7 +30,7 @@
 <g id="new"><path d="M20 5v6h-6M4 19v-6h6M20 10a8 8 0 0 0-14-3M4 14a8 8 0 0 0 14 3"/></g>
 </defs></svg>
 <main id="stage">
-  <div class="art"><img id="moroz" src="frost.webp" width="1000" height="1000" alt="Дед Мороз лукаво смотрит поверх очков. В руке у него свиток с печатью." fetchpriority="high"><video id="alive" muted playsinline aria-hidden="true" poster="frost.webp" preload="none"></video></div>
+  <div class="art"><img id="moroz" src="/frost.webp" width="1000" height="1000" alt="Дед Мороз лукаво смотрит поверх очков. В руке у него свиток с печатью." fetchpriority="high"><video id="alive" muted playsinline aria-hidden="true" poster="/frost.webp" preload="none"></video></div>
   <canvas id="flakes" aria-hidden="true"></canvas>
   <section id="intro">
     <button id="orb" aria-label="Поймать снежок"><canvas id="ball" width="360" height="360" aria-hidden="true"></canvas><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ice"/></svg></button>
@@ -62,12 +62,12 @@
     </article>
     <p id="place" hidden></p><p id="accepted" hidden>За исполнение отвечает Дед Мороз</p>
     <section id="chooseVideo" aria-labelledby="videoTitle" hidden>
-      <h3 id="videoTitle">Видео от Деда Мороза</h3>
-      <div class="two"><button id="forMe" type="button">Для себя</button><button id="forOther" type="button"></button></div>
+      <h3 id="videoTitle">Послушай Деда Мороза</h3>
+      <div class="two"><button id="forMe" type="button">Моё видео</button><button id="forOther" type="button"></button></div>
     </section>
     <button type="button" id="saveFree" class="link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Сохранить открытку бесплатно</button>
 
-    <div id="turnOver" hidden><button type="button" class="main" id="quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v9a2 2 0 0 0 2 2h1"/></svg>Скопировать статус</button><p>Текст предсказания и ссылка на игру</p></div>
+    <div id="turnOver" hidden><button type="button" class="main" id="quick" aria-describedby="quickHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.6A10 10 0 1 1 8 21l-5.8 1.1Z"/><path fill="currentColor" stroke="none" d="M8.2 6.7c.5 0 .7.1.9.6l1 2.2c.2.4-.2.9-.9 1.6.7 1.6 2 2.8 3.8 3.5.6-.6 1-1.6 1.6-1.3l2.4 1.1c.7.4.3 1.9-.2 2.4-1.1 1.2-2.8.9-4.9-.1-2.6-1.2-5.6-4.5-5.7-7.1-.1-1.6.9-3 2-2.9Z"/></svg>Поделиться в WhatsApp</button><p id="quickHint">Скопировать текст и ссылку для статуса</p></div>
     <form id="appoint" hidden>
       <h3>Кому передадим поручение?</h3>
       <div id="pickRow"><button type="button" id="santa" class="main">Деду Морозу</button><button type="button" id="husband" hidden class="main">Мужу</button></div>
@@ -83,7 +83,7 @@
         <button type="button" class="link" id="shareStatus"><svg viewBox="0 0 24 24"><use href="#pic"/></svg>В сторис</button>
       </div>
       <button type="button" id="trailer">
-        <span class="clip"><img alt="" src="cover.jpg" width="70" height="76"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#062035" fill-opacity=".92" stroke="white"/><path d="M12 9 23 16 12 23Z" fill="white"/></svg></span>
+        <span class="clip"><img alt="" src="/cover.jpg" width="70" height="76"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#062035" fill-opacity=".92" stroke="white"/><path d="M12 9 23 16 12 23Z" fill="white"/></svg></span>
         <span class="talk"><strong>Видео от Деда Мороза</strong><span>Смотреть пример</span></span>
       </button>
       <div id="change"><button id="modify" class="link"><svg viewBox="0 0 24 24"><use href="#edit"/></svg>Указать имена</button></div>
@@ -130,13 +130,13 @@
 </form>
 <div id="salute" hidden>
   <p id="quoteText"></p>
-  <div id="screen"><video id="film" controls playsinline preload="none" poster="cover.jpg" aria-label="Обращение Деда Мороза"></video></div>
+  <div id="screen"><video id="film" controls playsinline preload="none" poster="/cover.jpg" aria-label="Обращение Деда Мороза"></video></div>
   <p hidden id="failedFilm">Видео не загрузилось. Ниже можно прочитать обращение.</p>
   <p class="sampleLabel">Пример без озвучки имени · голос создан ИИ</p>
   <details id="hear"><summary>Текст обращения</summary><p id="scriptText"></p></details>
   <div class="editLine"><button type="button" class="link" id="againName">Изменить имя</button><button type="button" class="link" id="swapMode"></button></div>
   <div id="poll">
-    <p class="terms">Хочешь, чтобы Дед Мороз произнёс имя вслух? Пока только опрос, без оплаты.</p>
+    <p id="offerLine" class="terms">Хочешь видео, где Дед Мороз произносит имя?</p><p class="sampleLabel">Пока только опрос, без оплаты.</p>
     <div id="votes">
       <button data-answer="yes" id="agree"><span id="yesText"></span> · <span id="amount"></span></button>
       <button data-answer="expensive">Дороговато</button>
@@ -144,18 +144,28 @@
     </div>
   </div>
   <p id="thanks" role="status" hidden></p>
+  <button type="button" id="statusFromFilm" class="link">Поделиться в WhatsApp</button>
+  <p class="sampleLabel" id="filmShareHint">Картинка со ссылкой и видео по желанию. Без имён.</p>
   <button type="button" id="saveFromText" class="link">Сохранить открытку бесплатно</button>
 </div>
 
   <div id="ready" hidden>
     <div id="checkCopy" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Текст и ссылка вместе</div>
     <section id="copyPreview">
+      <img id="copyImage" alt="" width="900" height="900" decoding="async">
       <div id="copyWords"></div>
       <span id="copyAddress"></span>
     </section>
     <textarea id="manualText" readonly hidden aria-label="Текст и ссылка для копирования" rows="8"></textarea>
-    <ol id="helpSteps" hidden><li><span id="firstHelp"></span></li><li><span>Нажми на <b>карандаш</b> ✎</span></li><li><span>Удерживай поле для текста. Нажми <b>«Вставить»</b>, затем <b>стрелку отправки</b>.</span></li></ol>
+    <ol id="helpSteps" hidden><li><span id="firstHelp"></span></li><li><span>Нажми на <b>карандаш</b> ✎, удерживай поле для текста и выбери <b>«Вставить»</b>.</span></li><li><span>Дождись картинки и нажми <b>стрелку отправки</b>.</span></li></ol>
     <p id="copyNote" aria-live="polite"></p>
+    <details id="showMovie">
+      <summary>Хочу показать и само видео</summary>
+      <p>Выложи пример без имени первым статусом. Во второй вставь скопированный текст со ссылкой, чтобы друзья получили своё видео.</p>
+      <button id="sendMovie" type="button" class="link" hidden>Поделиться видео</button>
+      <a id="getMovie" download="snezhok-2027.mp4">Скачать видео без имени</a>
+      <p id="fileNote" role="status"></p>
+    </details>
     <button class="link" id="againCopy" type="button">Скопировать ещё раз</button>
     <button class="link" id="quickArt" type="button"><svg viewBox="0 0 24 24"><use href="#pic"/></svg>Открытка для сторис</button>
   </div>
